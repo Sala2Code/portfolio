@@ -1,0 +1,17 @@
+{
+  "name": "sala-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "blog": "node _scripts/blog.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@mdit/plugin-tex": "^1.3.0",
+    "markdown-it": "^15.3.0",
+    "temml": "^0.14.1",
+    "yaml": "^2.9.1"
+  }
+}

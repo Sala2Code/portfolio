@@ -21,8 +21,9 @@ html { scroll-behavior: smooth; }
 body { margin:0; color: var(--ink); background: var(--bg); overflow-x: hidden; }
 
 /* ---------------- BASE TYPO ---------------- */
-.panel h1, .panel h2 { font-weight:700; line-height:1.1; }
-.panel h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 0 0 1.2rem; }
+.panel h1, .panel h2, .blog-link { font-weight:700; line-height:1.1; }
+.panel h1, .blog-link { font-size: clamp(2.1rem, 5vw, 3.2rem); }
+.panel h1 { margin: 0 0 1.2rem; }
 .panel h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); margin: 2.4rem 0 2.2rem; position: relative; }
 .panel h2::after { content:""; position:absolute; left:0; bottom:-.5rem; width:3.2rem; height:.25rem; border-radius:2px; background: var(--accent); opacity:.55; }
 
@@ -34,9 +35,11 @@ a:hover, a:focus { text-decoration: underline; }
 
 /* ---------------- LAYOUT PANEL ---------------- */
 .panel {
-  width: min(100%, 120ch);
+  --gutter: clamp(1rem, 2.4vw, 2.5rem);
+  box-sizing: border-box;
+  width: min(100%, calc(120ch + 2 * var(--gutter)));
   margin: clamp(1.5rem, 5vh, 4rem) auto;
-  padding: clamp(1.2rem, 2.8vw, 3rem) clamp(1rem, 2.2vw, 2.5rem) clamp(2rem, 3.5vw, 3rem);
+  padding: clamp(1.2rem, 2.8vw, 3rem) var(--gutter) clamp(2rem, 3.5vw, 3rem);
   background: var(--panel-bg);
   border-radius: var(--radius);
   box-shadow: var(--shadow-md);
@@ -46,9 +49,62 @@ a:hover, a:focus { text-decoration: underline; }
 
 @keyframes fadeIn { from {opacity:0; translate:0 1rem;} to {opacity:1; translate:0 0;} }
 
-/* ---------------- BACKGROUND (OPTIONAL) ---------------- */
-.bg-tiles { position: fixed; inset:0; z-index:-1; pointer-events:none; }
-.bg-tiles__img { position:absolute; left:50%; top:0; transform:translateX(-50%); width:100vw; opacity:.7; user-select:none; }
+/* ---------------- PORTFOLIO HEADER ---------------- */
+.portfolio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding-inline-end: clamp(.25rem, 3vw, 2.5rem);
+}
+.portfolio-header h1 { margin: 0; }
+.blog-link {
+  position: relative;
+  display: inline-flex;
+  gap: .25em;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+}
+.blog-link span { font-size: .75em; }
+.blog-link::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% + .7em) 0 auto;
+  height: .09em;
+  border-radius: .1em;
+  background: var(--accent-soft);
+  transition: background .2s;
+}
+.blog-link:hover, .blog-link:focus { text-decoration: none; }
+.blog-link:is(:hover, :focus-visible)::after { background: #d96470; }
+.blog-link:focus-visible { outline: 2px solid var(--ink); outline-offset: .32em; }
+
+/* ---------------- BACKGROUND ---------------- */
+.bg-tiles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: .7;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Pan only within the part of the image that extends beyond the viewport. */
+@keyframes pan-tiles { to { object-position: center bottom; } }
+@supports (animation-timeline: scroll(root)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bg-tiles--parallax {
+      animation: pan-tiles linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
 
 /* ---------------- ABOUT SECTION ---------------- */
 .about-cols { display:flex; gap: clamp(1.5rem, 4vw, 3rem); align-items:flex-start; }
@@ -222,11 +278,11 @@ a:hover, a:focus { text-decoration: underline; }
 /* ---------------- MEDIA QUERIES ---------------- */
 @media (max-width: 62rem) { /* large tablets */
   .about-cols { flex-direction:column; }
-  .cv-card { width:100%; }
+  .cv-card { box-sizing:border-box; width:100%; }
 }
 
 @media (max-width: 48rem) { /* tablets / small laptops */
-  .panel { width:100%; margin: 0 auto 3.2rem; border-radius:0; }
+  .panel { width:100%; min-height:100vh; margin:0 auto; border-radius:0; }
   .bg-tiles { display:none; }
   .pro-card { flex-direction:column; }
   .pro-card--right { flex-direction:column; }
@@ -274,7 +330,8 @@ a:hover, a:focus { text-decoration: underline; }
 }
 
 @media (max-width: 30rem) { /* phones */
-  .panel { padding: 0.2rem 0.2rem 2.2rem; }
+  .panel { padding: 1rem .85rem 2.2rem; }
+  .portfolio-header h1, .blog-link { font-size: clamp(1.5rem, 7.5vw, 2.1rem); }
   .contact-info { font-size:.95rem; gap:.6rem 1.2rem; }
   .pro-card__title { font-size:.7rem; }
   .btn-accent { padding:.55rem 1.1rem; }
