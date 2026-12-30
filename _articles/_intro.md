@@ -4,4 +4,4 @@
 
 I use AI to run simulations, make plots and explore ideas. It often changes how I see a problem and how I explain it.
 
-I write each post myself. Sometimes they’re incomplete, but I always try to make them worth your time.
+However, I write each post myself. Sometimes they’re incomplete, but I always try to make them worth your time.
